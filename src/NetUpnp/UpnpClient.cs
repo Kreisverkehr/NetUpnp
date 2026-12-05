@@ -54,6 +54,10 @@ public class UpnpClient : IUpnpClient
         _options = options.Value;
         _logger = logger;
         _logger.LogStart();
+        foreach (var service in (IEnumerable<SsdpService>)_ssdpServiceCollection)
+        {
+            ServiceDiscovered(_ssdpServiceCollection, new() { Service = service });
+        }
     }
 
     public event EventHandler<UpnpDeviceDiscoveredEventArgs>? DeviceDiscovered;
